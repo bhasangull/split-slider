@@ -6,14 +6,14 @@ export function sliderSound() {
 		context ??= new AudioContext();
 		if (context.state === 'suspended') void context.resume();
 	}
-	function tick(value: number, isRelease = false) {
+	function tick(value: number, isRelease = false, level = value) {
 		if (!context || !value) return;
 		const now = context.currentTime;
-		if (!isRelease && now - last < 0.037 && value < 100) return;
+		if (!isRelease && now - last < 0.037 && level < 100) return;
 		last = now;
-		const accented = isRelease || value === 100;
+		const accented = isRelease || level === 100;
 		const length = accented ? 0.082 : 0.038;
-		const pitch = (isRelease ? 410 : 740) + value * 3;
+		const pitch = (isRelease ? 410 : 740) + level * 3;
 		const volume = (0.012 + 0.075 * (value / 100) ** 1.5) * (accented ? 1.18 : 1);
 		// Two short, inharmonic resonances give the detent a soft wooden attack.
 		for (const ratio of [1, 2.37]) {
